@@ -1,45 +1,66 @@
 # 6. Hardware real
 
-## 6.1 Componentes
+El prototipo usa componentes de prototipado rápido: un **dip switch** que hace de sensores de nivel y **LEDs** que hacen de luces piloto. Así se pueden forzar las 8 combinaciones de entrada, incluidas las de falla, cosa difícil de lograr con sensores reales en un tanque.
 
-| Cant. | Componente |
-|:-:|---|
-| 1 | ESP32 WROOM (DevKit) |
-| 5 | LEDs (Alto, Correcto, Bajo, Vacío, Error) |
-| 5 | Resistencias 220–330 Ω (una por LED) |
-| 1 | Dip switch de 4 posiciones (uso 3: B1, B2, B3) |
-| 3 | Resistencias 330 Ω (protección entre switch y GPIO, opcional) |
-| 3 | Resistencias 10 kΩ (pull-down externo, necesarias) |
-| — | Protoboard y cables |
+## 6.1 Lista de materiales
 
-## 6.2 Conexión de LEDs
+| Cant. | Componente | Función |
+|:-:|---|---|
+| 1 | ESP32 WROOM-32 DevKit | Controlador (ejecuta el runtime de OpenPLC) |
+| 5 | LED de 5 mm | H1–H5 (Correcto, Bajo, Alto, Vacío, Error) |
+| 5 | Resistencia 220–330 Ω | Limitación de corriente de cada LED |
+| 1 | Dip switch de 4 posiciones | Sensores B1, B2 y B3 (la 4.ª posición no se usa) |
+| 3 | Resistencia 330 Ω | Protección en serie entre switch y GPIO |
+| 3 | Resistencia 10 kΩ | Pull-down externo de cada entrada |
+| 1 | Protoboard + jumpers | Montaje |
+
+## 6.2 Circuito de salida (LEDs)
 
 ```
-GPIO → resistencia 220-330 Ω → ánodo (pata larga) → cátodo (pata corta) → GND
+GPIO ──[ 220–330 Ω ]──►|── GND
+                     ánodo  cátodo
 ```
 
-## 6.3 Conexión del dip switch (versión final)
+La corriente de cada LED es aproximadamente `I = (3.3 V − Vf) / R`. Con un LED rojo (Vf ≈ 2.0 V):
 
-Cada interruptor conecta dos patas opuestas (1 con 8, 2 con 7, 3 con 6, 4 con 5; se puede confirmar con el multímetro en continuidad).
+| R | Corriente aprox. |
+|---|---|
+| 220 Ω | ≈ 5.9 mA |
+| 330 Ω | ≈ 3.9 mA |
 
-Para cada switch usado (B1, B2, B3):
+Ambos valores son suficientes para ver bien el LED y están muy por debajo de lo que puede entregar un GPIO de la ESP32 [5].
 
-* Una pata va a **3.3 V** de la ESP32 (por la resistencia de 330 Ω si se usa).
-* En la misma fila va el GPIO correspondiente, que lee el nivel.
-* Esa misma fila también va por una resistencia de **10 kΩ a GND** (pull-down).
+## 6.3 Circuito de entrada (dip switch con pull-down)
 
-Resultado: switch apagado = GPIO en **0**, switch encendido = GPIO en **1**. Eso coincide con el ladder (contactos sin negar esperan un 1), así que no hubo que invertir nada en el programa.
+Cada posición del dip switch une dos patas opuestas (1↔8, 2↔7, 3↔6, 4↔5), lo que se confirmó con el multímetro en modo continuidad. Para cada entrada B1, B2 y B3:
 
-> ¿Por qué pull-down externo? Mira [[Problemas y soluciones|8-Problemas-y-Soluciones]].
+```
+3.3 V ──[ 330 Ω ]──/ ──┬──── GPIO (B1/B2/B3)
+                switch │
+                     [10 kΩ]
+                       │
+                      GND
+```
 
-## 6.4 GND común
+| Estado del switch | Voltaje en el GPIO | Lectura |
+|---|---|---|
+| Abierto | 0 V (por el pull-down) | 0 |
+| Cerrado | 3.3 × 10k / (10k + 330) ≈ **3.19 V** | 1 |
 
-Todo (switches, LEDs, resistencias) debe compartir la misma línea de GND del protoboard, y esa línea debe llegar a un pin GND de la ESP32. Un riel de GND que no está puenteado con el resto fue una causa de fallas "sin razón aparente".
+Con el switch cerrado, 3.19 V está por encima del umbral de nivel alto de la ESP32 (V<sub>IH</sub> = 0.75·VDD ≈ 2.48 V) [5], así que la lectura es confiable. Con el switch abierto, el pull-down asegura 0 V en lugar de dejar el pin flotando.
 
-## 6.5 Esquemático y montaje
+Con esta conexión, **switch encendido = 1 lógico = sensor detecta líquido**. Esto coincide con la convención del ladder, así que no hubo que invertir nada en el programa. La razón por la que se usó pull-down externo en lugar del pull-up interno está en [Problemas y soluciones](8-Problemas-y-Soluciones).
 
-<!-- IMAGEN 7: esquemático / foto del cableado real (vista general) -->
+## 6.4 Tierra común
 
----
+Todos los elementos (switches, LEDs y resistencias) comparten el mismo riel de GND del protoboard, y ese riel va a un pin GND de la ESP32. Un riel de GND sin puentear con el resto fue una de las causas de fallas intermitentes durante el montaje.
 
-⬅️ [[Implementación en OpenPLC|5-Implementacion-en-OpenPLC]] | ➡️ [[Pruebas y validación|7-Pruebas-y-Validacion]]
+## 6.5 📷 Fotos del montaje real
+
+> 📷 **Espacio para foto: Figura 6.1** — Esquemático del circuito.
+
+> 📷 **Espacio para foto: Figura 6.2** — Vista general del montaje en el protoboard.
+
+> 📷 **Espacio para foto: Figura 6.3** — Detalle del dip switch y las resistencias de pull-down.
+
+> 📷 **Espacio para foto: Figura 6.4** — Detalle de los LEDs y su conexión a la ESP32.

@@ -1,28 +1,47 @@
 # 1. Resumen
 
-En este proyecto se automatizó el monitoreo del nivel de un tanque de líquido químico usando **lógica ladder**. La idea es saber en todo momento si el tanque está vacío, bajo, correcto o alto (o si los sensores están dando datos que no tienen sentido), para así reducir el consumo de energía y el desperdicio de líquido.
+## 1.1 Contexto
 
-El trabajo se hizo en dos partes:
+En procesos con líquidos químicos, no saber el nivel real de un tanque produce dos problemas: sobrellenado (derrames, desperdicio y riesgo para la seguridad) y operación con el tanque vacío (bombas trabajando en seco y gasto de energía innecesario). Por eso el monitoreo de nivel es una de las aplicaciones más típicas de los PLC. Hoy además suele integrarse a sistemas de supervisión dentro de la Industria 4.0 y el Internet Industrial de las Cosas (IIoT) [7].
 
-* **CODESYS:** diseño del programa ladder y de un **HMI** que simula el proceso (control combinacional).
-* **OpenPLC + hardware real:** el mismo programa se cargó en una **ESP32** con LEDs como salidas y un **dip switch** que simula los sensores.
+En este proyecto se automatizó ese monitoreo con **lógica combinacional en Ladder Diagram (LD)**, uno de los lenguajes gráficos definidos por IEC 61131-3 [4]. La solución se desarrolló en dos etapas:
 
-## Objetivos
+1. **CODESYS:** programación ladder y diseño de un **HMI** que simula el proceso y permite probar todas las combinaciones de sensores sin hardware [1].
+2. **OpenPLC + ESP32:** el mismo diseño se pasó a OpenPLC, un PLC de código abierto compatible con IEC 61131-3 [2], [3], y se cargó en una **ESP32**. Los sensores se simulan con un **dip switch** y las luces de señalización con **LEDs** [5]. Usar hardware de bajo costo con OpenPLC es una alternativa ya usada para prototipado y formación en automatización [6].
 
-1. Diseñar la lógica combinacional a partir de una tabla de verdad.
-2. Implementar la lógica en ladder y simularla con un HMI en CODESYS.
-3. Validar el funcionamiento con un prototipo físico en OpenPLC.
-4. Documentar el proceso, incluyendo los errores que fueron saliendo.
+## 1.2 Abstract (English)
 
-## Herramientas
+This project automates the level monitoring of a chemical liquid tank using combinational logic programmed in Ladder Diagram (IEC 61131-3). Three discrete level sensors (B1, B2, B3) are evaluated to drive five indicator outputs: *Empty*, *Low*, *Correct*, *High* and *Error*. The *Error* output flags physically impossible sensor combinations. The logic was first validated in CODESYS through a custom HMI that animates the tank level, and then deployed with OpenPLC on an ESP32 prototype, using a DIP switch as sensor emulator and LEDs as pilot lights. The project also documents the hardware issues found during deployment, mainly floating inputs, which were solved with external pull-down resistors.
 
-| Herramienta | Para qué se usó |
+## 1.3 Objetivos
+
+**General:** diseñar, implementar y validar un sistema de monitoreo de nivel para un tanque químico usando programación ladder, tanto en simulación como en un prototipo físico.
+
+**Específicos:**
+
+1. Obtener la lógica de control a partir de una tabla de verdad y simplificarla.
+2. Implementar la lógica en ladder en CODESYS y documentar cada red.
+3. Diseñar un HMI que muestre el estado del tanque con animaciones, colores y mensajes.
+4. Implementar el mismo programa en OpenPLC y validarlo en hardware real con una ESP32.
+5. Documentar los problemas encontrados, su causa raíz y cómo se solucionaron.
+
+## 1.4 Requisitos y cumplimiento
+
+| Requisito | Cómo se cumple | Sección |
+|---|---|---|
+| Lógica ladder para monitorear el nivel | 5 redes documentadas (Alto, Correcto, Bajo, Vacío, Error) | [3](3-Implementacion-en-CODESYS), [5](5-Implementacion-en-OpenPLC) |
+| HMI en CODESYS que simule el proceso | Botones de sensores, lámparas H1–H5, tanque animado y aviso de error | [3](3-Implementacion-en-CODESYS) |
+| Validación por simulación | Las 8 combinaciones de entrada probadas en modo simulación | [4](4-Simulacion-en-CODESYS) |
+| Validación con hardware real (OpenPLC) | ESP32 + dip switch + LEDs, con los 8 casos probados | [6](6-Hardware-Real), [7](7-Pruebas-y-Validacion) |
+| Detección de fallas de sensores | Salida `Error` para las 4 combinaciones físicamente imposibles | [2](2-Diseno-del-Sistema) |
+| Documentación del proceso | Esta wiki | — |
+
+## 1.5 Herramientas
+
+| Herramienta | Uso en el proyecto |
 |---|---|
-| CODESYS | Ladder + HMI + simulación |
-| OpenPLC Editor | Ladder para el hardware real |
-| ESP32 WROOM (DevKit) | "PLC" físico |
-| 32x8.com | Verificar y simplificar las ecuaciones |
-
----
-
-⬅️ [[Inicio|Home]] | ➡️ [[Diseño del sistema|2-Diseno-del-Sistema]]
+| CODESYS V3 | Programación ladder, HMI (Visualization) y simulación [1] |
+| OpenPLC Editor | Programación ladder y generación del firmware para la ESP32 [3] |
+| ESP32 WROOM-32 (DevKit) | Controlador físico del prototipo [5] |
+| 32x8.com | Verificación de la simplificación booleana |
+| Multímetro | Continuidad del dip switch y verificación de niveles de voltaje |

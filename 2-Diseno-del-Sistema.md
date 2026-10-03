@@ -1,66 +1,83 @@
 # 2. Diseño del sistema
 
+El diseño siguió el flujo clásico de lógica combinacional: definir entradas y salidas, construir la tabla de verdad, simplificar con mapa de Karnaugh y pasar las ecuaciones a ladder.
+
 ## 2.1 Entradas y salidas
 
-**Entradas (sensores de nivel).** Valen 1 cuando detectan líquido:
+Se supone un tanque con tres sensores discretos de nivel instalados a diferentes alturas. Cada sensor entrega **1 lógico cuando detecta líquido**.
 
-| Sensor | Significado |
-|---|---|
-| `B1` | Sensor 1: hay algo de líquido (tanque no vacío) |
-| `B2` | Sensor 2: nivel normal / mínimo |
-| `B3` | Sensor 3: nivel máximo (overflow) |
+**Entradas:**
 
-**Salidas (luces indicadoras):**
-
-| Luz | Variable | Estado |
+| Variable | Sensor | Ubicación / significado |
 |---|---|---|
-| `H1` | `Correcto` | Nivel correcto |
-| `H2` | `Bajo` | Nivel bajo |
-| `H3` | `Alto` | Nivel alto / overflow |
+| `B1` | Sensor 1 | Parte baja: el tanque no está vacío |
+| `B2` | Sensor 2 | Parte media: nivel mínimo de operación |
+| `B3` | Sensor 3 | Parte alta: nivel máximo (overflow) |
+
+**Salidas:**
+
+| Luz | Variable | Estado indicado |
+|:-:|---|---|
+| `H1` | `Correcto` | Nivel dentro del rango de operación |
+| `H2` | `Bajo` | Nivel por debajo del mínimo |
+| `H3` | `Alto` | Nivel máximo / riesgo de rebose |
 | `H4` | `Vacio` | Tanque vacío |
-| `H5` | `Error` | Combinación de sensores inválida |
+| `H5` | `Error` | Combinación de sensores inconsistente (falla de sensor) |
 
 ## 2.2 Tabla de verdad
 
-Las 8 combinaciones posibles de los sensores:
+Como el líquido llena el tanque de abajo hacia arriba, un sensor alto solo puede estar activo si los que están debajo también lo están. Las combinaciones que no cumplen esto no pueden ocurrir físicamente e indican que algún sensor falló, así que se asignan a `Error`.
 
-| B1 | B2 | B3 | Estado | Luz |
-|:-:|:-:|:-:|---|:-:|
-| 0 | 0 | 0 | Vacío | H4 |
-| 1 | 0 | 0 | Bajo | H2 |
-| 1 | 1 | 0 | Correcto | H1 |
-| 1 | 1 | 1 | Alto | H3 |
-| 0 | 0 | 1 | Error | H5 |
-| 0 | 1 | 0 | Error | H5 |
-| 0 | 1 | 1 | Error | H5 |
-| 1 | 0 | 1 | Error | H5 |
+| # | B1 | B2 | B3 | Estado | H1 | H2 | H3 | H4 | H5 |
+|:-:|:-:|:-:|:-:|---|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | Vacío | 0 | 0 | 0 | **1** | 0 |
+| 1 | 0 | 0 | 1 | Error | 0 | 0 | 0 | 0 | **1** |
+| 2 | 0 | 1 | 0 | Error | 0 | 0 | 0 | 0 | **1** |
+| 3 | 0 | 1 | 1 | Error | 0 | 0 | 0 | 0 | **1** |
+| 4 | 1 | 0 | 0 | Bajo | 0 | **1** | 0 | 0 | 0 |
+| 5 | 1 | 0 | 1 | Error | 0 | 0 | 0 | 0 | **1** |
+| 6 | 1 | 1 | 0 | Correcto | **1** | 0 | 0 | 0 | 0 |
+| 7 | 1 | 1 | 1 | Alto | 0 | 0 | **1** | 0 | 0 |
 
-La lógica es que el líquido sube de abajo hacia arriba: si el sensor de arriba detecta líquido, los de abajo también deberían. Si no pasa eso (por ejemplo B3 = 1 pero B2 = 0), algún sensor está fallando y se prende el **Error**.
+Cada fila activa **exactamente una salida**: las cinco salidas son mutuamente excluyentes y cubren las 8 combinaciones. Esto se usó después como criterio de validación: en ninguna prueba deben encenderse dos luces al mismo tiempo ni quedar todas apagadas.
 
-## 2.3 Ecuaciones lógicas
+## 2.3 Simplificación (mapa de Karnaugh)
 
-* `Alto = B1 · B2 · B3`
-* `Correcto = B1 · B2 · B3'`
-* `Bajo = B1 · B2' · B3'`
-* `Vacio = B1' · B2' · B3'`
-* `Error = (B2' · B3) + (B1' · B2)`
+`Vacio`, `Bajo`, `Correcto` y `Alto` tienen un solo minitérmino cada una, así que no se pueden simplificar. Para `Error = Σm(1, 2, 3, 5)` se usó el siguiente mapa:
 
-Para el Error se verificó con [32x8.com](http://32x8.com/index.html) que esta expresión cubre justo los 4 casos inválidos de la tabla y ninguno más.
+| B1 \ B2B3 | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| **0** | 0 | 1 | 1 | 1 |
+| **1** | 0 | 1 | 0 | 0 |
 
-<!-- IMAGEN 1 (opcional): captura de 32x8.com con la simplificación del Error -->
+* Grupo vertical en la columna `01` (m1, m5) → `B2'·B3`
+* Grupo horizontal en la fila `0`, columnas `11` y `10` (m3, m2) → `B1'·B2`
 
-## 2.4 Arquitectura general
+El resultado se verificó con 32x8.com.
 
-El sistema tiene tres bloques:
+> 📷 **Espacio para foto (opcional): Figura 2.1** — Captura de la simplificación en 32x8.com.
+
+## 2.4 Ecuaciones finales
 
 ```
- Sensores (B1,B2,B3)  -->  PLC con lógica ladder  -->  Salidas (H1..H5) / HMI
+Alto     = B1 · B2 · B3
+Correcto = B1 · B2 · B3'
+Bajo     = B1 · B2' · B3'
+Vacio    = B1' · B2' · B3'
+Error    = (B2' · B3) + (B1' · B2)
 ```
 
-1. **Sensores:** detectan hasta dónde llega el líquido.
-2. **PLC:** procesa las entradas con la lógica ladder.
-3. **Salidas / HMI:** muestran el estado con luces (LEDs en el hardware, lámparas en el HMI) y un dibujo del tanque.
+Para pasarlas a ladder: **AND** = contactos en serie, **OR** = ramas en paralelo y **NOT** = contacto normalmente cerrado (`/`).
 
----
+## 2.5 Arquitectura del sistema
 
-⬅️ [[Resumen|1-Resumen]] | ➡️ [[Implementación en CODESYS|3-Implementacion-en-CODESYS]]
+```
+ ┌──────────────┐     ┌───────────────────────────┐     ┌──────────────────┐
+ │  Sensores    │     │   PLC (CODESYS / OpenPLC) │     │   Indicación     │
+ │  B1, B2, B3  │ ──► │  1. Lee entradas          │ ──► │  H1..H5          │
+ │  (DI)        │     │  2. Ejecuta lógica LD     │     │  LEDs / HMI      │
+ └──────────────┘     │  3. Escribe salidas       │     └──────────────────┘
+                      └───────────────────────────┘
+```
+
+El PLC trabaja por **ciclo de scan**: lee todas las entradas en una imagen de proceso, ejecuta las redes ladder de arriba hacia abajo y al final escribe las salidas. Como el sistema es puramente combinacional (no tiene memoria, temporizadores ni enclavamientos), la salida depende solo del estado actual de las entradas y responde en el siguiente ciclo de scan.
