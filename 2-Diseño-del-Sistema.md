@@ -55,7 +55,12 @@ Cada fila activa **exactamente una salida**: las cinco salidas son mutuamente ex
 
 El resultado se verificó con 32x8.com.
 
-> 📷 **Espacio para foto (opcional): Figura 2.1** — Captura de la simplificación en 32x8.com.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/32x8%201.png" alt="Mapa de Karnaugh del Error en 32x8.com" height="420">
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/32x8%202.png" alt="Circuito y tabla de verdad del Error en 32x8.com" height="420">
+</p>
+<p align="center"><em>Figura 2.1. Simplificación de la salida Error en 32x8.com (A = B1, B = B2, C = B3): mapa, grupos (1,5) y (2,3), circuito de compuertas y tabla de verdad. Resultado: y = B'C + A'B.</em></p>
 
 ## 2.4 Ecuaciones finales
 

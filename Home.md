@@ -9,10 +9,10 @@ Esta wiki documenta el diseño, la implementación y la validación de un sistem
 | # | Sección | Contenido |
 |:-:|---|---|
 | 1 | [Resumen](1-Resumen) | Contexto, abstract, objetivos, requisitos y herramientas |
-| 2 | [Diseño del sistema](2-Diseno-del-Sistema) | E/S, tabla de verdad, mapa de Karnaugh, ecuaciones, arquitectura |
+| 2 | [Diseño del sistema](2-Diseño-del-Sistema) | E/S, tabla de verdad, mapa de Karnaugh, ecuaciones, arquitectura |
 | 3 | [Implementación en CODESYS](3-Implementacion-en-CODESYS) | Variables, diagrama ladder documentado y diseño del HMI |
-| 4 | [Simulación en CODESYS](4-Simulacion-en-CODESYS) | Procedimiento y resultados de los 8 casos |
-| 5 | [Implementación en OpenPLC](5-Implementacion-en-OpenPLC) | Variables, ladder, pin mapping, compilación, montaje y simulación |
+| 4 | [Simulación en CODESYS](4-Simulacion-en-CODESYS) | Procedimiento y resultados en el HMI |
+| 5 | [Implementación en OpenPLC](5-Implementacion-en-OpenPLC) | Variables, ladder, configuración de la placa, pin mapping y carga |
 | 6 | [Hardware real](6-Hardware-Real) | Lista de materiales, cálculos eléctricos y cableado |
 | 7 | [Pruebas y validación](7-Pruebas-y-Validacion) | Matriz de pruebas en hardware con los 8 casos |
 | 8 | [Problemas y soluciones](8-Problemas-y-Soluciones) | Fallas encontradas, causa raíz y solución |

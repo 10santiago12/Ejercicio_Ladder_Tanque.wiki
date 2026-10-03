@@ -6,8 +6,8 @@ El prototipo usa componentes de prototipado rápido: un **dip switch** que hace 
 
 | Cant. | Componente | Función |
 |:-:|---|---|
-| 1 | ESP32 WROOM-32 DevKit | Controlador (ejecuta el runtime de OpenPLC) |
-| 5 | LED de 5 mm | H1–H5 (Correcto, Bajo, Alto, Vacío, Error) |
+| 1 | ESP32 WROOM-32 DevKit | Controlador (ejecuta el programa de OpenPLC) |
+| 5 | LED de 5 mm (azul, amarillo-verde, verde, amarillo, rojo) | H4 Vacío, H2 Bajo, H1 Correcto, H3 Alto, H5 Error |
 | 5 | Resistencia 220–330 Ω | Limitación de corriente de cada LED |
 | 1 | Dip switch de 4 posiciones | Sensores B1, B2 y B3 (la 4.ª posición no se usa) |
 | 3 | Resistencia 330 Ω | Protección en serie entre switch y GPIO |
@@ -55,12 +55,13 @@ Con esta conexión, **switch encendido = 1 lógico = sensor detecta líquido**. 
 
 Todos los elementos (switches, LEDs y resistencias) comparten el mismo riel de GND del protoboard, y ese riel va a un pin GND de la ESP32. Un riel de GND sin puentear con el resto fue una de las causas de fallas intermitentes durante el montaje.
 
-## 6.5 📷 Fotos del montaje real
+## 6.5 Montaje
 
-> 📷 **Espacio para foto: Figura 6.1** — Esquemático del circuito.
+La ESP32 está a la izquierda del protoboard. En el centro están el dip switch (B1–B3) y sus resistencias, y a la derecha la fila de 5 LEDs con sus resistencias limitadoras. La alimentación de 3.3 V y la tierra común se distribuyen por los rieles del protoboard.
 
-> 📷 **Espacio para foto: Figura 6.2** — Vista general del montaje en el protoboard.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/Montaje_1.JPEG" alt="Montaje general" width="700">
+</p>
+<p align="center"><em>Figura 6.1. Vista general del montaje: ESP32 WROOM-32, dip switch y LEDs indicadores en el protoboard.</em></p>
 
-> 📷 **Espacio para foto: Figura 6.3** — Detalle del dip switch y las resistencias de pull-down.
-
-> 📷 **Espacio para foto: Figura 6.4** — Detalle de los LEDs y su conexión a la ESP32.
+Las fotos de cada caso de prueba están en [Pruebas y validación](7-Pruebas-y-Validacion).

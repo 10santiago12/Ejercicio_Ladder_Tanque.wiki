@@ -2,33 +2,40 @@
 
 ## 7.1 Pruebas en hardware (OpenPLC + ESP32)
 
-Con el firmware de OpenPLC cargado en la ESP32, se recorrieron las 8 combinaciones con el dip switch. El criterio de aceptación es el mismo que en simulación: para cada combinación debe encenderse **un solo LED**, el que indica la tabla de verdad.
+Con el firmware de OpenPLC cargado en la ESP32, se recorrieron las combinaciones con el dip switch. El criterio de aceptación es el mismo que en simulación: para cada combinación debe encenderse **un solo LED**, el que indica la tabla de verdad.
 
-| # | B1 B2 B3 | LED esperado | LED observado | Resultado |
-|:-:|:-:|---|---|:-:|
-| 0 | 0 0 0 | H4 Vacío | | ⬜ |
-| 4 | 1 0 0 | H2 Bajo | | ⬜ |
-| 6 | 1 1 0 | H1 Correcto | | ⬜ |
-| 7 | 1 1 1 | H3 Alto | | ⬜ |
-| 1 | 0 0 1 | H5 Error | | ⬜ |
-| 2 | 0 1 0 | H5 Error | | ⬜ |
-| 3 | 0 1 1 | H5 Error | | ⬜ |
-| 5 | 1 0 1 | H5 Error | | ⬜ |
+En el protoboard los LEDs van, de izquierda a derecha: **azul (Vacío) · amarillo-verde (Bajo) · verde (Correcto) · amarillo (Alto) · rojo (Error)**.
 
-> ⚠️ Pendiente: llenar la columna "LED observado" y cambiar ⬜ por ✅ (o ❌) según lo observado con la versión final del circuito (con pull-down externo).
+| Escenario | B1 B2 B3 | LED esperado | Resultado | Figura |
+|---|:-:|---|:-:|:-:|
+| Vacío | 0 0 0 | H4 azul | ✅ | 7.1 |
+| Bajo | 1 0 0 | H2 amarillo-verde | ✅ | 7.2 |
+| Correcto | 1 1 0 | H1 verde | ✅ | 7.3 |
+| Alto | 1 1 1 | H3 amarillo | ✅ | 7.4 |
+| Error | combinaciones inválidas | H5 rojo | ✅ | 7.5 – 7.8 |
 
-## 7.2 📷 Fotos de las pruebas en hardware real
+**Resultado:** el prototipo respondió igual que la simulación. En cada combinación se encendió un solo LED, el esperado, y los casos inválidos activaron la indicación de error.
 
-| Caso | Foto |
-|---|---|
-| Vacío (000) | 📷 *Figura 7.1 — espacio para foto* |
-| Bajo (100) | 📷 *Figura 7.2 — espacio para foto* |
-| Correcto (110) | 📷 *Figura 7.3 — espacio para foto* |
-| Alto (111) | 📷 *Figura 7.4 — espacio para foto* |
-| Error (001) | 📷 *Figura 7.5 — espacio para foto* |
-| Error (010) | 📷 *Figura 7.6 — espacio para foto* |
-| Error (011) | 📷 *Figura 7.7 — espacio para foto* |
-| Error (101) | 📷 *Figura 7.8 — espacio para foto* |
+## 7.2 Fotos de las pruebas en hardware real
+
+<table>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/Montaje_1.JPEG" width="400"><br><em>Figura 7.1. Vacío: LED azul (H4).</em></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/Montaje_2.JPEG" width="400"><br><em>Figura 7.2. Bajo: LED amarillo-verde (H2).</em></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/Montaje_3.JPEG" width="400"><br><em>Figura 7.3. Correcto: LED verde (H1).</em></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/Montaje_4.JPEG" width="400"><br><em>Figura 7.4. Alto: LED amarillo (H3).</em></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/Montaje_5.JPEG" width="400"><br><em>Figura 7.5. Error: LED rojo (H5).</em></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/Montaje_6.JPEG" width="400"><br><em>Figura 7.6. Error: LED rojo (H5).</em></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/Montaje_7.JPEG" width="400"><br><em>Figura 7.7. Error: LED rojo (H5).</em></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/10santiago12/Ejercicio_Ladder_Tanque/main/images/Montaje_8.JPEG" width="400"><br><em>Figura 7.8. Error: LED rojo (H5).</em></td>
+  </tr>
+</table>
 
 ## 7.3 Diagnóstico por aislamiento
 

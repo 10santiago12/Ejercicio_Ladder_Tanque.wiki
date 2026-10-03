@@ -30,10 +30,10 @@ This project automates the level monitoring of a chemical liquid tank using comb
 | Requisito | Cómo se cumple | Sección |
 |---|---|---|
 | Lógica ladder para monitorear el nivel | 5 redes documentadas (Alto, Correcto, Bajo, Vacío, Error) | [3](3-Implementacion-en-CODESYS), [5](5-Implementacion-en-OpenPLC) |
-| HMI en CODESYS que simule el proceso | Botones de sensores, lámparas H1–H5, tanque animado y aviso de error | [3](3-Implementacion-en-CODESYS) |
-| Validación por simulación | Las 8 combinaciones de entrada probadas en modo simulación | [4](4-Simulacion-en-CODESYS) |
+| HMI en CODESYS que simule el proceso | Botones de sensores, lámparas H1–H5 con código de colores y tanque animado | [3](3-Implementacion-en-CODESYS) |
+| Validación por simulación | Estados Vacío, Bajo, Correcto, Alto y Error probados en modo simulación | [4](4-Simulacion-en-CODESYS) |
 | Validación con hardware real (OpenPLC) | ESP32 + dip switch + LEDs, con los 8 casos probados | [6](6-Hardware-Real), [7](7-Pruebas-y-Validacion) |
-| Detección de fallas de sensores | Salida `Error` para las 4 combinaciones físicamente imposibles | [2](2-Diseno-del-Sistema) |
+| Detección de fallas de sensores | Salida `Error` para las 4 combinaciones físicamente imposibles | [2](2-Diseño-del-Sistema) |
 | Documentación del proceso | Esta wiki | — |
 
 ## 1.5 Herramientas
