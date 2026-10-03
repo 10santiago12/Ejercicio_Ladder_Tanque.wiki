@@ -1,7 +1,7 @@
 **[Inicio](Home)**
 
 1. [Resumen](1-Resumen)
-2. [Diseño del sistema](2-Diseno-del-Sistema)
+2. [Diseño del sistema](2-Diseño-del-Sistema)
 3. [Implementación en CODESYS](3-Implementacion-en-CODESYS)
 4. [Simulación en CODESYS](4-Simulacion-en-CODESYS)
 5. [Implementación en OpenPLC](5-Implementacion-en-OpenPLC)
