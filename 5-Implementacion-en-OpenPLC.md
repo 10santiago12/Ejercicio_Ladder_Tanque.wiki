@@ -1,47 +1,47 @@
-|#| |5|.| |I|m|p|l|e|m|e|n|t|a|c|i|脇硘n| |e|n| |O|p|e|n|P|L|C|
-|
-|#|#| |5|.|1| |V|a|r|i|a|b|l|e|s|
-|
-|8| |v|a|r|i|a|b|l|e|s| |l|o|c|a|l|e|s| |t|i|p|o| |B|O|O|L|:| |`|B|1|`|,| |`|B|2|`|,| |`|B|3|`|,| |`|A|l|t|o|`|,| |`|C|o|r|r|e|c|t|o|`|,| |`|B|a|j|o|`|,| |`|V|a|c|i|o|`|,| |`|E|r|r|o|r|`|,| |c|a|d|a| |u|n|a| |d|o|c|u|m|e|n|t|a|d|a| |c|o|n| |s|u| |s|e|n|s|o|r| |o| |l|u|z| |(|H|1|鈢�|搢H|5|)|.|
-|
-|<|!|-|-| |I|M|A|G|E|N| |6|:| |c|a|p|t|u|r|a| |d|e|l| |l|a|d|d|e|r| |y| |l|a| |t|a|b|l|a| |d|e| |v|a|r|i|a|b|l|e|s| |e|n| |O|p|e|n|P|L|C| |E|d|i|t|o|r| |-|-|>|
-|
-|#|#| |5|.|2| |P|i|n| |m|a|p|p|i|n|g| |(|E|S|P|3|2| |W|R|O|O|M|)|
-|
-||| |F|u|n|c|i|脇硘n| ||| |P|i|n| |e|n| |l|a| |p|l|a|c|a| ||| |G|P|I|O| ||| |D|i|r|e|c|c|i|脇硘n| |I|E|C| |||
-|||-|-|-|||-|-|-|||-|-|-|||-|-|-|||
-||| |B|1| ||| |D|4| ||| |G|P|I|O|4| ||| |`|%|I|X|0|.|0|`| |||
-||| |B|2| ||| |R|X|2| ||| |G|P|I|O|1|6| ||| |`|%|I|X|0|.|1|`| |||
-||| |B|3| ||| |T|X|2| ||| |G|P|I|O|1|7| ||| |`|%|I|X|0|.|2|`| |||
-||| |A|l|t|o| ||| |D|2|2| ||| |G|P|I|O|2|2| ||| |`|%|Q|X|0|.|?|`| |||
-||| |C|o|r|r|e|c|t|o| ||| |D|2|1| ||| |G|P|I|O|2|1| ||| |`|%|Q|X|0|.|?|`| |||
-||| |B|a|j|o| ||| |D|1|9| ||| |G|P|I|O|1|9| ||| |`|%|Q|X|0|.|?|`| |||
-||| |V|a|c|脇瓅o| ||| |D|1|8| ||| |G|P|I|O|1|8| ||| |`|%|Q|X|0|.|?|`| |||
-||| |E|r|r|o|r| ||| |D|2|3| ||| |G|P|I|O|2|3| ||| |`|%|Q|X|0|.|?|`| |||
-|
-|>| |鈢殀爘飢竱弢 |P|e|n|d|i|e|n|t|e|:| |c|o|m|p|l|e|t|a|r| |e|l| |`|?|`| |d|e| |l|a|s| |d|i|r|e|c|c|i|o|n|e|s| |`|%|Q|X|`| |c|o|n| |l|a|s| |q|u|e| |m|u|e|s|t|r|a| |O|p|e|n|P|L|C| |e|n| |e|l| |p|i|n| |m|a|p|p|i|n|g|.|
-|
-|*|*|P|i|n|e|s| |q|u|e| |e|v|i|t|脇﹟:|*|*| |D|2|,| |D|1|5| |y| |D|5| |(|s|o|n| |*|s|t|r|a|p|p|i|n|g| |p|i|n|s|*|,| |p|u|e|d|e|n| |d|a|r| |p|r|o|b|l|e|m|a|s| |a|l| |a|r|r|a|n|c|a|r|)| |y| |R|X|0|/|T|X|0| |(|l|o|s| |u|s|a| |l|a| |c|o|m|u|n|i|c|a|c|i|脇硘n| |s|e|r|i|a|l| |p|a|r|a| |p|r|o|g|r|a|m|a|r|)|.|
-|
-|A|l| |c|o|n|f|i|g|u|r|a|r| |e|l| |p|i|n| |m|a|p|p|i|n|g|,| |t|o|d|o|s| |l|o|s| |p|i|n|e|s| |s|a|l|e|n| |p|o|r| |d|e|f|e|c|t|o| |c|o|m|o| |*|D|i|g|i|t|a|l| |I|n|p|u|t|*|,| |e|n|t|o|n|c|e|s| |h|a|y| |q|u|e| |c|a|m|b|i|a|r| |a| |m|a|n|o| |l|o|s| |d|e| |s|a|l|i|d|a| |a| |*|*|D|i|g|i|t|a|l| |O|u|t|p|u|t|*|*|.|
-|
-|D|e|s|p|u|脇﹟s| |h|a|y| |q|u|e| |i|r| |a| |l|a| |t|a|b|l|a| |d|e| |v|a|r|i|a|b|l|e|s| |y| |l|l|e|n|a|r| |l|a| |c|o|l|u|m|n|a| |*|*|L|o|c|a|t|i|o|n|*|*| |d|e| |c|a|d|a| |v|a|r|i|a|b|l|e| |c|o|n| |s|u| |d|i|r|e|c|c|i|脇硘n| |(|`|%|I|X|0|.|0|`|,| |`|%|Q|X|0|.|0|`|,| |e|t|c|.|)|.| |S|i|n| |e|s|t|o| |e|l| |p|r|o|g|r|a|m|a| |c|o|r|r|e|,| |p|e|r|o| |n|o| |l|e|e| |n|i| |e|s|c|r|i|b|e| |e|l| |h|a|r|d|w|a|r|e|.|
-|
-|#|#| |5|.|3| |S|u|b|i|d|a| |d|e|l| |p|r|o|g|r|a|m|a| |(|m|o|d|o| |b|o|o|t|l|o|a|d|e|r|)|
-|
-|S|i| |s|a|l|e| |e|l| |e|r|r|o|r|:|
-|
-|`|`|`|
-|W|r|o|n|g| |b|o|o|t| |m|o|d|e| |d|e|t|e|c|t|e|d| |(|0|x|1|3|)|!| |T|h|e| |c|h|i|p| |n|e|e|d|s| |t|o| |b|e| |i|n| |d|o|w|n|l|o|a|d| |m|o|d|e|
-|`|`|`|
-|
-|1|.| |M|a|n|t|e|n|e|r| |p|r|e|s|i|o|n|a|d|o| |*|*|B|O|O|T|*|*|.|
-|2|.| |S|i|n| |s|o|l|t|a|r|l|o|,| |p|r|e|s|i|o|n|a|r| |y| |s|o|l|t|a|r| |*|*|E|N|*|*| |(|r|e|s|e|t|)|.|
-|3|.| |L|a|n|z|a|r| |l|a| |c|a|r|g|a| |d|e|s|d|e| |O|p|e|n|P|L|C| |c|o|n| |B|O|O|T| |a|脇簗n| |p|r|e|s|i|o|n|a|d|o|.|
-|4|.| |S|o|l|t|a|r| |B|O|O|T| |c|u|a|n|d|o| |e|m|p|i|e|c|e| |l|a| |t|r|a|n|s|f|e|r|e|n|c|i|a|.|
-|
-|O|t|r|a|s| |c|a|u|s|a|s| |p|o|s|i|b|l|e|s|:| |c|a|b|l|e| |U|S|B| |s|o|l|o| |d|e| |c|a|r|g|a| |(|s|i|n| |d|a|t|o|s|)|,| |p|u|e|r|t|o| |C|O|M| |o|c|u|p|a|d|o| |p|o|r| |o|t|r|a| |v|e|n|t|a|n|a|,| |o| |v|e|l|o|c|i|d|a|d| |d|e| |c|a|r|g|a| |m|u|y| |a|l|t|a| |p|a|r|a| |u|n| |c|l|o|n| |d|e| |l|a| |p|l|a|c|a|.|
-|
-|-|-|-|
-|
-|鈢瑋厊飢竱弢 |[|[|S|i|m|u|l|a|c|i|脇硘n| |e|n| |C|O|D|E|S|Y|S|\|||4|-|S|i|m|u|l|a|c|i|o|n|-|e|n|-|C|O|D|E|S|Y|S|]|]| ||| |鈢瀨飢竱弢 |[|[|H|a|r|d|w|a|r|e| |r|e|a|l|\|||6|-|H|a|r|d|w|a|r|e|-|R|e|a|l|]|]|
+# 5. Implementaci贸n en OpenPLC
+
+## 5.1 Variables
+
+8 variables locales tipo BOOL: `B1`, `B2`, `B3`, `Alto`, `Correcto`, `Bajo`, `Vacio`, `Error`, cada una documentada con su sensor o luz (H1鈥揌5).
+
+<!-- IMAGEN 6: captura del ladder y la tabla de variables en OpenPLC Editor -->
+
+## 5.2 Pin mapping (ESP32 WROOM)
+
+| Funci贸n | Pin en la placa | GPIO | Direcci贸n IEC |
+|---|---|---|---|
+| B1 | D4 | GPIO4 | `%IX0.0` |
+| B2 | RX2 | GPIO16 | `%IX0.1` |
+| B3 | TX2 | GPIO17 | `%IX0.2` |
+| Alto | D22 | GPIO22 | `%QX0.?` |
+| Correcto | D21 | GPIO21 | `%QX0.?` |
+| Bajo | D19 | GPIO19 | `%QX0.?` |
+| Vac铆o | D18 | GPIO18 | `%QX0.?` |
+| Error | D23 | GPIO23 | `%QX0.?` |
+
+> 鈿狅笍 Pendiente: completar el `?` de las direcciones `%QX` con las que muestra OpenPLC en el pin mapping.
+
+**Pines que evit茅:** D2, D15 y D5 (son *strapping pins*, pueden dar problemas al arrancar) y RX0/TX0 (los usa la comunicaci贸n serial para programar).
+
+Al configurar el pin mapping, todos los pines salen por defecto como *Digital Input*, entonces hay que cambiar a mano los de salida a **Digital Output**.
+
+Despu茅s hay que ir a la tabla de variables y llenar la columna **Location** de cada variable con su direcci贸n (`%IX0.0`, `%QX0.0`, etc.). Sin esto el programa corre, pero no lee ni escribe el hardware.
+
+## 5.3 Subida del programa (modo bootloader)
+
+Si sale el error:
+
+```
+Wrong boot mode detected (0x13)! The chip needs to be in download mode
+```
+
+1. Mantener presionado **BOOT**.
+2. Sin soltarlo, presionar y soltar **EN** (reset).
+3. Lanzar la carga desde OpenPLC con BOOT a煤n presionado.
+4. Soltar BOOT cuando empiece la transferencia.
+
+Otras causas posibles: cable USB solo de carga (sin datos), puerto COM ocupado por otra ventana, o velocidad de carga muy alta para un clon de la placa.
+
+---
+
+猬咃笍 [[Simulaci贸n en CODESYS|4-Simulacion-en-CODESYS]] | 鉃★笍 [[Hardware real|6-Hardware-Real]]

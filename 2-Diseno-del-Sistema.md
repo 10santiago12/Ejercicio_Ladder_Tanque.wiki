@@ -1,66 +1,66 @@
-|#| |2|.| |D|i|s|e|脇眧o| |d|e|l| |s|i|s|t|e|m|a|
-|
-|#|#| |2|.|1| |E|n|t|r|a|d|a|s| |y| |s|a|l|i|d|a|s|
-|
-|*|*|E|n|t|r|a|d|a|s| |(|s|e|n|s|o|r|e|s| |d|e| |n|i|v|e|l|)|.|*|*| |V|a|l|e|n| |1| |c|u|a|n|d|o| |d|e|t|e|c|t|a|n| |l|脇瓅q|u|i|d|o|:|
-|
-||| |S|e|n|s|o|r| ||| |S|i|g|n|i|f|i|c|a|d|o| |||
-|||-|-|-|||-|-|-|||
-||| |`|B|1|`| ||| |S|e|n|s|o|r| |1|:| |h|a|y| |a|l|g|o| |d|e| |l|脇瓅q|u|i|d|o| |(|t|a|n|q|u|e| |n|o| |v|a|c|脇瓅o|)| |||
-||| |`|B|2|`| ||| |S|e|n|s|o|r| |2|:| |n|i|v|e|l| |n|o|r|m|a|l| |/| |m|脇瓅n|i|m|o| |||
-||| |`|B|3|`| ||| |S|e|n|s|o|r| |3|:| |n|i|v|e|l| |m|脇x|i|m|o| |(|o|v|e|r|f|l|o|w|)| |||
-|
-|*|*|S|a|l|i|d|a|s| |(|l|u|c|e|s| |i|n|d|i|c|a|d|o|r|a|s|)|:|*|*|
-|
-||| |L|u|z| ||| |V|a|r|i|a|b|l|e| ||| |E|s|t|a|d|o| |||
-|||-|-|-|||-|-|-|||-|-|-|||
-||| |`|H|1|`| ||| |`|C|o|r|r|e|c|t|o|`| ||| |N|i|v|e|l| |c|o|r|r|e|c|t|o| |||
-||| |`|H|2|`| ||| |`|B|a|j|o|`| ||| |N|i|v|e|l| |b|a|j|o| |||
-||| |`|H|3|`| ||| |`|A|l|t|o|`| ||| |N|i|v|e|l| |a|l|t|o| |/| |o|v|e|r|f|l|o|w| |||
-||| |`|H|4|`| ||| |`|V|a|c|i|o|`| ||| |T|a|n|q|u|e| |v|a|c|脇瓅o| |||
-||| |`|H|5|`| ||| |`|E|r|r|o|r|`| ||| |C|o|m|b|i|n|a|c|i|脇硘n| |d|e| |s|e|n|s|o|r|e|s| |i|n|v|脇l|i|d|a| |||
-|
-|#|#| |2|.|2| |T|a|b|l|a| |d|e| |v|e|r|d|a|d|
-|
-|L|a|s| |8| |c|o|m|b|i|n|a|c|i|o|n|e|s| |p|o|s|i|b|l|e|s| |d|e| |l|o|s| |s|e|n|s|o|r|e|s|:|
-|
-||| |B|1| ||| |B|2| ||| |B|3| ||| |E|s|t|a|d|o| ||| |L|u|z| |||
-|||:|-|:|||:|-|:|||:|-|:|||-|-|-|||:|-|:|||
-||| |0| ||| |0| ||| |0| ||| |V|a|c|脇瓅o| ||| |H|4| |||
-||| |1| ||| |0| ||| |0| ||| |B|a|j|o| ||| |H|2| |||
-||| |1| ||| |1| ||| |0| ||| |C|o|r|r|e|c|t|o| ||| |H|1| |||
-||| |1| ||| |1| ||| |1| ||| |A|l|t|o| ||| |H|3| |||
-||| |0| ||| |0| ||| |1| ||| |E|r|r|o|r| ||| |H|5| |||
-||| |0| ||| |1| ||| |0| ||| |E|r|r|o|r| ||| |H|5| |||
-||| |0| ||| |1| ||| |1| ||| |E|r|r|o|r| ||| |H|5| |||
-||| |1| ||| |0| ||| |1| ||| |E|r|r|o|r| ||| |H|5| |||
-|
-|L|a| |l|脇硘g|i|c|a| |e|s| |q|u|e| |e|l| |l|脇瓅q|u|i|d|o| |s|u|b|e| |d|e| |a|b|a|j|o| |h|a|c|i|a| |a|r|r|i|b|a|:| |s|i| |e|l| |s|e|n|s|o|r| |d|e| |a|r|r|i|b|a| |d|e|t|e|c|t|a| |l|脇瓅q|u|i|d|o|,| |l|o|s| |d|e| |a|b|a|j|o| |t|a|m|b|i|脇﹟n| |d|e|b|e|r|脇瓅a|n|.| |S|i| |n|o| |p|a|s|a| |e|s|o| |(|p|o|r| |e|j|e|m|p|l|o| |B|3| |=| |1| |p|e|r|o| |B|2| |=| |0|)|,| |a|l|g|脇簗n| |s|e|n|s|o|r| |e|s|t|脇 |f|a|l|l|a|n|d|o| |y| |s|e| |p|r|e|n|d|e| |e|l| |*|*|E|r|r|o|r|*|*|.|
-|
-|#|#| |2|.|3| |E|c|u|a|c|i|o|n|e|s| |l|脇硘g|i|c|a|s|
-|
-|*| |`|A|l|t|o| |=| |B|1| |聕穦 |B|2| |聕穦 |B|3|`|
-|*| |`|C|o|r|r|e|c|t|o| |=| |B|1| |聕穦 |B|2| |聕穦 |B|3|'|`|
-|*| |`|B|a|j|o| |=| |B|1| |聕穦 |B|2|'| |聕穦 |B|3|'|`|
-|*| |`|V|a|c|i|o| |=| |B|1|'| |聕穦 |B|2|'| |聕穦 |B|3|'|`|
-|*| |`|E|r|r|o|r| |=| |(|B|2|'| |聕穦 |B|3|)| |+| |(|B|1|'| |聕穦 |B|2|)|`|
-|
-|P|a|r|a| |e|l| |E|r|r|o|r| |s|e| |v|e|r|i|f|i|c|脇硘 |c|o|n| |[|3|2|x|8|.|c|o|m|]|(|h|t|t|p|:|/|/|3|2|x|8|.|c|o|m|/|i|n|d|e|x|.|h|t|m|l|)| |q|u|e| |e|s|t|a| |e|x|p|r|e|s|i|脇硘n| |c|u|b|r|e| |j|u|s|t|o| |l|o|s| |4| |c|a|s|o|s| |i|n|v|脇l|i|d|o|s| |d|e| |l|a| |t|a|b|l|a| |y| |n|i|n|g|u|n|o| |m|脇s|.|
-|
-|<|!|-|-| |I|M|A|G|E|N| |1| |(|o|p|c|i|o|n|a|l|)|:| |c|a|p|t|u|r|a| |d|e| |3|2|x|8|.|c|o|m| |c|o|n| |l|a| |s|i|m|p|l|i|f|i|c|a|c|i|脇硘n| |d|e|l| |E|r|r|o|r| |-|-|>|
-|
-|#|#| |2|.|4| |A|r|q|u|i|t|e|c|t|u|r|a| |g|e|n|e|r|a|l|
-|
-|E|l| |s|i|s|t|e|m|a| |t|i|e|n|e| |t|r|e|s| |b|l|o|q|u|e|s|:|
-|
-|`|`|`|
-| |S|e|n|s|o|r|e|s| |(|B|1|,|B|2|,|B|3|)| | |-|-|>| | |P|L|C| |c|o|n| |l|脇硘g|i|c|a| |l|a|d|d|e|r| | |-|-|>| | |S|a|l|i|d|a|s| |(|H|1|.|.|H|5|)| |/| |H|M|I|
-|`|`|`|
-|
-|1|.| |*|*|S|e|n|s|o|r|e|s|:|*|*| |d|e|t|e|c|t|a|n| |h|a|s|t|a| |d|脇硘n|d|e| |l|l|e|g|a| |e|l| |l|脇瓅q|u|i|d|o|.|
-|2|.| |*|*|P|L|C|:|*|*| |p|r|o|c|e|s|a| |l|a|s| |e|n|t|r|a|d|a|s| |c|o|n| |l|a| |l|脇硘g|i|c|a| |l|a|d|d|e|r|.|
-|3|.| |*|*|S|a|l|i|d|a|s| |/| |H|M|I|:|*|*| |m|u|e|s|t|r|a|n| |e|l| |e|s|t|a|d|o| |c|o|n| |l|u|c|e|s| |(|L|E|D|s| |e|n| |e|l| |h|a|r|d|w|a|r|e|,| |l|脇m|p|a|r|a|s| |e|n| |e|l| |H|M|I|)| |y| |u|n| |d|i|b|u|j|o| |d|e|l| |t|a|n|q|u|e|.|
-|
-|-|-|-|
-|
-|鈢瑋厊飢竱弢 |[|[|R|e|s|u|m|e|n|\|||1|-|R|e|s|u|m|e|n|]|]| ||| |鈢瀨飢竱弢 |[|[|I|m|p|l|e|m|e|n|t|a|c|i|脇硘n| |e|n| |C|O|D|E|S|Y|S|\|||3|-|I|m|p|l|e|m|e|n|t|a|c|i|o|n|-|e|n|-|C|O|D|E|S|Y|S|]|]|
+# 2. Dise帽o del sistema
+
+## 2.1 Entradas y salidas
+
+**Entradas (sensores de nivel).** Valen 1 cuando detectan l铆quido:
+
+| Sensor | Significado |
+|---|---|
+| `B1` | Sensor 1: hay algo de l铆quido (tanque no vac铆o) |
+| `B2` | Sensor 2: nivel normal / m铆nimo |
+| `B3` | Sensor 3: nivel m谩ximo (overflow) |
+
+**Salidas (luces indicadoras):**
+
+| Luz | Variable | Estado |
+|---|---|---|
+| `H1` | `Correcto` | Nivel correcto |
+| `H2` | `Bajo` | Nivel bajo |
+| `H3` | `Alto` | Nivel alto / overflow |
+| `H4` | `Vacio` | Tanque vac铆o |
+| `H5` | `Error` | Combinaci贸n de sensores inv谩lida |
+
+## 2.2 Tabla de verdad
+
+Las 8 combinaciones posibles de los sensores:
+
+| B1 | B2 | B3 | Estado | Luz |
+|:-:|:-:|:-:|---|:-:|
+| 0 | 0 | 0 | Vac铆o | H4 |
+| 1 | 0 | 0 | Bajo | H2 |
+| 1 | 1 | 0 | Correcto | H1 |
+| 1 | 1 | 1 | Alto | H3 |
+| 0 | 0 | 1 | Error | H5 |
+| 0 | 1 | 0 | Error | H5 |
+| 0 | 1 | 1 | Error | H5 |
+| 1 | 0 | 1 | Error | H5 |
+
+La l贸gica es que el l铆quido sube de abajo hacia arriba: si el sensor de arriba detecta l铆quido, los de abajo tambi茅n deber铆an. Si no pasa eso (por ejemplo B3 = 1 pero B2 = 0), alg煤n sensor est谩 fallando y se prende el **Error**.
+
+## 2.3 Ecuaciones l贸gicas
+
+* `Alto = B1 路 B2 路 B3`
+* `Correcto = B1 路 B2 路 B3'`
+* `Bajo = B1 路 B2' 路 B3'`
+* `Vacio = B1' 路 B2' 路 B3'`
+* `Error = (B2' 路 B3) + (B1' 路 B2)`
+
+Para el Error se verific贸 con [32x8.com](http://32x8.com/index.html) que esta expresi贸n cubre justo los 4 casos inv谩lidos de la tabla y ninguno m谩s.
+
+<!-- IMAGEN 1 (opcional): captura de 32x8.com con la simplificaci贸n del Error -->
+
+## 2.4 Arquitectura general
+
+El sistema tiene tres bloques:
+
+```
+ Sensores (B1,B2,B3)  -->  PLC con l贸gica ladder  -->  Salidas (H1..H5) / HMI
+```
+
+1. **Sensores:** detectan hasta d贸nde llega el l铆quido.
+2. **PLC:** procesa las entradas con la l贸gica ladder.
+3. **Salidas / HMI:** muestran el estado con luces (LEDs en el hardware, l谩mparas en el HMI) y un dibujo del tanque.
+
+---
+
+猬咃笍 [[Resumen|1-Resumen]] | 鉃★笍 [[Implementaci贸n en CODESYS|3-Implementacion-en-CODESYS]]
